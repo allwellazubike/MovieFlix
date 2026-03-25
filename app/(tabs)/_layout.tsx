@@ -5,7 +5,7 @@
 // const Layout = () => {
 //   return (
 //     <Tabs >
-//         <Tabs.Screen 
+//         <Tabs.Screen
 //         name="index"
 //         options={{
 //             title: "Home",
@@ -13,7 +13,7 @@
 //         }}
 //         />
 
-//         <Tabs.Screen 
+//         <Tabs.Screen
 //         name="saved"
 //         options={{
 //             title: "Saved",
@@ -21,7 +21,7 @@
 //         }}
 //         />
 
-//         <Tabs.Screen 
+//         <Tabs.Screen
 //         name="search"
 //         options={{
 //             title: "Search",
@@ -29,7 +29,7 @@
 //         }}
 //         />
 
-//         <Tabs.Screen 
+//         <Tabs.Screen
 //         name="profile"
 //         options={{
 //             title: "Profile",
@@ -42,11 +42,10 @@
 
 // export default Layout;
 
-
+import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import React from "react";
 import { View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
 
 type IconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -60,7 +59,9 @@ const TabIcon = ({
   color: string;
 }) => {
   return (
-    <View className={`items-center justify-center ${focused ? "opacity-100" : "opacity-50"}`}>
+    <View
+      className={`items-center justify-center ${focused ? "opacity-100" : "opacity-50"}`}
+    >
       <Ionicons name={name} size={24} color={color} />
     </View>
   );
@@ -87,7 +88,6 @@ const Layout = () => {
         },
       }}
     >
-
       <Tabs.Screen
         name="index"
         options={{
@@ -103,14 +103,14 @@ const Layout = () => {
         }}
       />
 
-      <Tabs.Screen
-        name="saved"
+        <Tabs.Screen
+        name="search"
         options={{
-          title: "Saved",
+          title: "Search",
           headerShown: false,
           tabBarIcon: ({ focused, color }) => (
             <TabIcon
-              name={focused ? "bookmark" : "bookmark-outline"}
+              name={focused ? "search" : "search-outline"}
               focused={focused}
               color={color}
             />
@@ -119,13 +119,13 @@ const Layout = () => {
       />
 
       <Tabs.Screen
-        name="search"
+        name="saved"
         options={{
-          title: "Search",
+          title: "Saved",
           headerShown: false,
           tabBarIcon: ({ focused, color }) => (
             <TabIcon
-              name={focused ? "search" : "search-outline"}
+              name={focused ? "bookmark" : "bookmark-outline"}
               focused={focused}
               color={color}
             />
