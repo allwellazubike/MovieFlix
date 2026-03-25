@@ -4,7 +4,7 @@ import {Link} from "expo-router";
 export default function Index() {
   return (
     <View className="flex-1 justify-center items-center" >
-      <Text className="text-blue-800 text-2xl font-bold" >Welcome !!.</Text>
+      <Text className="text-green-800 text-2xl font-bold" >Welcome !!.</Text>
     </View>
   );
 }
