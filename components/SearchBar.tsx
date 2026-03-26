@@ -1,10 +1,36 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Image, Text, View, TextInput } from 'react-native';
 import React from 'react';
+import { icons } from '@/constants/icons';
 
-const SearchBar = () => {
+interface Props {
+    placeholder: string;
+    onPress?: () => void;
+}
+
+const SearchBar = ({ placeholder, onPress }: Props ) => {
   return (
-    <View>
-      <Text>SearchBar</Text>
+    <View style={{ 
+      flexDirection: 'row', 
+      alignItems: 'center', 
+      borderRadius: 999, 
+      paddingHorizontal: 20, 
+      paddingVertical: 16,
+      backgroundColor: '0f0d23'  // replace with your dark-200 hex
+    }}>
+      <Image 
+        source={icons.search} 
+        style={{ width: 20, height: 20 }} 
+        resizeMode='contain' 
+        tintColor="#ab8bff" 
+      />
+
+      <TextInput 
+      onPress={onPress}
+        placeholder={placeholder}
+        value=''
+        placeholderTextColor="#a8b5db"
+        style={{ flex: 1, marginLeft: 8, color: 'white' }}
+      />
     </View>
   );
 };
