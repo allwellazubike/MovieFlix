@@ -73,8 +73,9 @@ const Layout = () => {
       screenOptions={{
         tabBarShowLabel: false,
         tabBarStyle: {
-          backgroundColor: "#ffffff",
-          borderTopWidth: 1,
+        //   backgroundColor: "#ffffff",
+        backgroundColor: "#0f0d23",
+          borderTopWidth: 0,
           borderTopColor: "#e5e7eb",
           height: 75,
           paddingBottom: 8,
