@@ -77,6 +77,7 @@ export default function Index() {
                 className="mb-4 mt-3 "
                 data={trendingMovies}
                 renderItem={({ item, index }) => (
+                  //@ts-ignore
                   <TrendingCard movie={item} index={index} />
                 )}
                 keyExtractor={(item) => item.movie_id.toString()}
