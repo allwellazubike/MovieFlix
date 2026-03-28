@@ -80,6 +80,7 @@ export default function Index() {
                   <TrendingCard movie={item} index={index} />
                 )}
                 keyExtractor={(item) => item.movie_id.toString()}
+                contentContainerStyle={{ paddingLeft: 16, paddingRight: 12}}
               />
 
               <Text className="text-lg text-white font-bold mt-5 mb-3">
