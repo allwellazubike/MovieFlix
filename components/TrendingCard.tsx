@@ -151,7 +151,6 @@
 // export default TrendingCard;
 
 
-
 import React from 'react';
 import { Image, Text, TouchableOpacity, View, StyleSheet, Platform } from 'react-native';
 import { Link } from "expo-router";
@@ -170,28 +169,20 @@ const TrendingCard = ({ movie: { movie_id, title, poster_url }, index }: Trendin
   const rankColors = ['#ab8bff', '#6c4ed4', '#3C3489'];
   const rankOpacity = [1, 0.85, 0.7];
   const borderWidths = [1.5, 1, 1];
-
-  // #1 biggest, clear gap between each rank
   const rankSizes = [90, 62, 45];
-
-  // Each number tucked close to its own card
   const rankOffsets = [
-    { left: -18, bottom: -20 }, // #1
-    { left: -12, bottom: 20 }, // #2 — closer to card 2
-    { left: -8,  bottom: 45 }, // #3 — tight against card 3
+    { left: -18, bottom: -20 },
+    { left: -12, bottom: 20 },
+    { left: -8,  bottom: 45 },
   ];
 
-  // Title pushed right enough to never overlap the number
-  const titleLeftMargins = [48, 36, 26];
-
-  const size        = cardSizes[index]       ?? cardSizes[2];
-  const bColor      = borderColors[index]    ?? borderColors[2];
-  const rColor      = rankColors[index]      ?? rankColors[2];
-  const rOp         = rankOpacity[index]     ?? 0.5;
-  const bWidth      = borderWidths[index]    ?? 1;
-  const rSize       = rankSizes[index]       ?? 48;
-  const offset      = rankOffsets[index]     ?? rankOffsets[2];
-  const titleMargin = titleLeftMargins[index]?? 24;
+  const size        = cardSizes[index]    ?? cardSizes[2];
+  const bColor      = borderColors[index] ?? borderColors[2];
+  const rColor      = rankColors[index]   ?? rankColors[2];
+  const rOp         = rankOpacity[index]  ?? 0.5;
+  const bWidth      = borderWidths[index] ?? 1;
+  const rSize       = rankSizes[index]    ?? 45;
+  const offset      = rankOffsets[index]  ?? rankOffsets[2];
 
   const rBoxWidth  = rSize + 20;
   const rBoxHeight = rSize + 15;
@@ -203,9 +194,12 @@ const TrendingCard = ({ movie: { movie_id, title, poster_url }, index }: Trendin
         style={[styles.cardContainer, {
           width: size.w,
           marginRight: index < 2 ? 16 : 0,
-          marginBottom: index === 0 ? 14 : 0,
         }]}
       >
+        {/* ✅ Title now sits above the poster */}
+        <Text numberOfLines={2} style={[styles.titleText, { width: size.w }]}>
+          {title}
+        </Text>
 
         {/* Poster */}
         <View style={[styles.posterContainer, {
@@ -214,6 +208,7 @@ const TrendingCard = ({ movie: { movie_id, title, poster_url }, index }: Trendin
           borderWidth: bWidth,
           borderColor: bColor,
           shadowColor: rColor,
+          marginTop: 8,
         }]}>
           <Image
             source={{ uri: poster_url }}
@@ -228,18 +223,6 @@ const TrendingCard = ({ movie: { movie_id, title, poster_url }, index }: Trendin
               <Text style={styles.badgeText}>HOT</Text>
             </View>
           )}
-        </View>
-
-        {/* Title — pushed right to clear the rank number */}
-        <View style={{
-          paddingTop: 10,
-          paddingLeft: titleMargin,
-          minHeight: 40,
-          justifyContent: 'center',
-        }}>
-          <Text numberOfLines={2} style={styles.titleText}>
-            {title}
-          </Text>
         </View>
 
         {/* Rank number */}
@@ -344,9 +327,9 @@ const styles = StyleSheet.create({
   },
   titleText: {
     color: '#E0E0E0',
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
-    lineHeight: 18,
+    lineHeight: 17,
     textShadowColor: 'rgba(0,0,0,0.8)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 3,
