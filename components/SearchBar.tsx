@@ -5,8 +5,8 @@ import { icons } from '@/constants/icons';
 interface Props {
     placeholder: string;
     onPress?: () => void;
-    value: string; 
-    onChangeText: (text: string) => void;
+    value?: string; 
+    onChangeText?: (text: string) => void;
 }
 
 const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
@@ -17,7 +17,7 @@ const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
       borderRadius: 999, 
       paddingHorizontal: 20, 
       paddingVertical: 16,
-      backgroundColor: '0f0d23'  // replace with your dark-200 hex
+      backgroundColor: '#0f0d23'  // replace with your dark-200 hex
     }}>
       <Image 
         source={icons.search} 

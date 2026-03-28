@@ -7,27 +7,32 @@ import { fetchMovies } from '@/services/api';
 import { useRouter } from 'expo-router';
 import { icons } from '@/constants/icons';
 import SearchBar from '@/components/SearchBar';
+import { updateSearchCount } from '@/services/appwrite';
 
 const Search = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
 
-  // debounce logic
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedQuery(searchQuery);  // only updates after 500ms of no typing
-    }, 500);
-
-    return () => clearTimeout(timer);  // clears timer if user types again before 500ms
-  }, [searchQuery]);
-
-  const { data: movies, loading, error } = useFetch(
-    () => fetchMovies({ query: debouncedQuery }),  // use debouncedQuery, not searchQuery
-    true,
-    [debouncedQuery]  // use debouncedQuery here too
+  const { data: movies, loading, error, refetch: loadMovies, reset } = useFetch(
+    () => fetchMovies({ query: searchQuery }),
+    true  // 👈 don't auto fetch
   );
 
-  // ... rest of your code stays exactly the same
+  useEffect(() => {
+    const timer = setTimeout(async () => {
+        await loadMovies(); 
+         // 👈 manually trigger
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  // keep the updateSearchCount useEffect for later
+  useEffect(() => {
+    if (movies && movies.length > 0 && searchQuery) {
+      updateSearchCount(searchQuery, movies[0]);
+    }
+  }, [movies]);
+
   return (
     <View className='flex-1 bg-primary'>
       <Image source={images.bg}
@@ -79,7 +84,27 @@ const Search = () => {
       )}
 
       </>
+
      }
+     ListEmptyComponent={
+  !loading && !error ? (
+    <View className='mt-10 px-5'>
+      <Text className='text-center text-gray-500'>
+        No movies found.  {/* 👈 simplify since search is never truly empty */}
+      </Text>
+    </View>
+  ) : null
+}
+
+    //  ListEmptyComponent={
+    //   !loading && !error ? (
+    //     <View className='mt-10 px-5'>
+    //       <Text className='text-center text-gray-500'>
+    //         {searchQuery.trim() ? 'No movies found.' : 'Search for a movie.'}
+    //       </Text>
+    //     </View>
+    //   ) : null
+    //  }
       />
     </View>
   );
