@@ -1,11 +1,19 @@
-import { Text, View } from 'react-native';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
+import {Link} from "expo-router";
 
-const TrendingCard = () => {
+const TrendingCard = ({movie: {movie_id, title, poster_url}, index}: TrendingCardProps) => {
   return (
-    <View>
-      <Text>TrendingCard</Text>
-    </View>
+    <Link href={`/movies/${movie_id}`} asChild>
+    <TouchableOpacity className='w-32 relative pl-5'>
+        <Image 
+        source={{ uri: poster_url}}
+        className="w-32 h-48 rounded-lg"
+        resizeMode='cover'
+        />
+        
+    </TouchableOpacity>
+    </Link>
   );
 };
 
