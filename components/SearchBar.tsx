@@ -1,5 +1,5 @@
 import { StyleSheet, Image, Text, View, TextInput } from 'react-native';
-import React from 'react';
+import React, { useRef, forwardRef } from 'react';
 import { icons } from '@/constants/icons';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
     onChangeText?: (text: string) => void;
 }
 
-const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
+const SearchBar = forwardRef<TextInput, Props>(({ placeholder, onPress, value, onChangeText }, ref) => {
   return (
     <View style={{ 
       flexDirection: 'row', 
@@ -17,7 +17,7 @@ const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
       borderRadius: 999, 
       paddingHorizontal: 20, 
       paddingVertical: 16,
-      backgroundColor: '#0f0d23'  // replace with your dark-200 hex
+      backgroundColor: '#0f0d23'
     }}>
       <Image 
         source={icons.search} 
@@ -25,9 +25,9 @@ const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
         resizeMode='contain' 
         tintColor="#ab8bff" 
       />
-
       <TextInput 
-      onPress={onPress}
+        ref={ref}          // 👈 attach the ref
+        onPressIn={onPress}
         placeholder={placeholder}
         value={value}
         onChangeText={onChangeText}
@@ -36,8 +36,6 @@ const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
       />
     </View>
   );
-};
+});
 
 export default SearchBar;
-
-const styles = StyleSheet.create({});

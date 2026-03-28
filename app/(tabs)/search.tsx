@@ -1,5 +1,5 @@
-import { Text, Image, View, FlatList, ActivityIndicator } from 'react-native';
-import React, { useState, useEffect } from 'react';
+import { Text, Image, View, FlatList, TextInput, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
 import { images } from '@/constants/images';
 import MovieCard from '@/components/MovieCard';
 import useFetch from '@/services/useFetch';
@@ -11,6 +11,13 @@ import { updateSearchCount } from '@/services/appwrite';
 
 const Search = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const searchBarRef = useRef<TextInput>(null);
+
+   useEffect(() => {
+    setTimeout(() => {
+      searchBarRef.current?.focus();
+    }, 300);  // small delay to let the screen finish rendering
+  }, []);
 
   const { data: movies, loading, error, refetch: loadMovies, reset } = useFetch(
     () => fetchMovies({ query: searchQuery }),
@@ -59,7 +66,8 @@ const Search = () => {
       </View>
 
       <View className='my-5'>
-        <SearchBar 
+        <SearchBar
+        ref={searchBarRef}  
         placeholder='Search movies ...'
         value={searchQuery}
         onChangeText={(text: string) => setSearchQuery(text)}
