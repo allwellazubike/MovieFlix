@@ -1,8 +1,13 @@
+import { StatusBar } from "react-native";
 import "./global.css";
 import { Stack } from "expo-router";
 
 export default function RootLayout() {
-  return <Stack>
+  return (
+  <>
+  <StatusBar hidden={true}/>
+  
+  <Stack>
     <Stack.Screen
         name="(tabs)"
         options={{ headerShown: false }}
@@ -13,4 +18,5 @@ export default function RootLayout() {
         options={{ headerShown: false }}
     />
   </Stack>;
+  </> );
 }
