@@ -30,7 +30,8 @@ export const fetchMovies = async ({ query }: {query: string }) => {
 export const fetchMovieDetails = async (movieId: string): Promise<MovieDetails> => {
     try {
         const response = await fetch(`${TMDB_CONFIG.BASE_URL}/movie/${movieId}`, {
-            
+            method: 'GET',
+            headers: TMDB_CONFIG.headers,
         });
 
         if (!response.ok) {
