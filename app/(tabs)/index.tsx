@@ -61,7 +61,8 @@ export default function Index() {
               placeholder="Search for a movie"
             />
 
-            {trendingMovies && (
+            {/* The Boolean fix is applied here */}
+            {Boolean(trendingMovies) && (
               <View className="mt-10">
                 <Text className="text-lg text-white font-bold mb-3">
                   Trending Movies
@@ -74,14 +75,14 @@ export default function Index() {
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 ItemSeparatorComponent={() => <View className="w-4" />}
-                className="mb-4 mt-3 "
+                className="mb-4 mt-3"
                 data={trendingMovies}
                 renderItem={({ item, index }) => (
                   //@ts-ignore
                   <TrendingCard movie={item} index={index} />
                 )}
                 keyExtractor={(item) => item.movie_id.toString()}
-                contentContainerStyle={{ paddingLeft: 16, paddingRight: 12}}
+                contentContainerStyle={{ paddingLeft: 16, paddingRight: 12 }}
               />
 
               <Text className="text-lg text-white font-bold mt-5 mb-3">
