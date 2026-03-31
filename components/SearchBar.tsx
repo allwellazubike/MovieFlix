@@ -9,7 +9,7 @@ interface Props {
     onChangeText?: (text: string) => void;
 }
 
-const SearchBar = forwardRef<TextInput, Props>(({ placeholder, onPress, value, onChangeText }, ref) => {
+const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
   return (
     <View style={{ 
       flexDirection: 'row', 
@@ -17,7 +17,7 @@ const SearchBar = forwardRef<TextInput, Props>(({ placeholder, onPress, value, o
       borderRadius: 999, 
       paddingHorizontal: 20, 
       paddingVertical: 16,
-      backgroundColor: '#0f0d23'
+      backgroundColor: '#0f0d23'  // replace with your dark-200 hex
     }}>
       <Image 
         source={icons.search} 
@@ -25,9 +25,9 @@ const SearchBar = forwardRef<TextInput, Props>(({ placeholder, onPress, value, o
         resizeMode='contain' 
         tintColor="#ab8bff" 
       />
+
       <TextInput 
-        ref={ref}          // 👈 attach the ref
-        onPressIn={onPress}
+      onPress={onPress}
         placeholder={placeholder}
         value={value}
         onChangeText={onChangeText}
@@ -36,6 +36,8 @@ const SearchBar = forwardRef<TextInput, Props>(({ placeholder, onPress, value, o
       />
     </View>
   );
-});
+};
 
 export default SearchBar;
+
+const styles = StyleSheet.create({});
