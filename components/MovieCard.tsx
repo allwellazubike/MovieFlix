@@ -21,7 +21,7 @@ const MovieCard = ({
 }: Movie) => {
   return (
 
-    <Link href={`/movie/${id}` as any} asChild>
+    <Link href={`/movies/${id}` as any} asChild>
       <TouchableOpacity className="w-[30%]">
         <Image
           source={{
