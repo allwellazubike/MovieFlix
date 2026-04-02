@@ -21,7 +21,7 @@ const Search = () => {
 
   const { data: movies, loading, error, refetch: loadMovies, reset } = useFetch(
     () => fetchMovies({ query: searchQuery }),
-    true  // 👈 don't auto fetch
+    true  // 
   );
 
   useEffect(() => {
