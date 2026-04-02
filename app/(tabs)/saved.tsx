@@ -27,7 +27,7 @@ const Saved = () => {
         <Image
           source={images.bg}
           className="absolute w-full z-0"
-          resizeMode="cover"
+         
         />
         <View className="flex-1 justify-center items-center px-8">
           <View className="bg-[#221E38] w-20 h-20 rounded-full items-center justify-center mb-6">
