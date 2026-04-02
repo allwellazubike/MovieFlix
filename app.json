@@ -9,18 +9,18 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-  "bundleIdentifier": "com.allwell.movieflix",
-  "supportsTablet": true
-},
+      "bundleIdentifier": "com.allwell.movieflix",
+      "supportsTablet": true
+    },
     "android": {
-  "package": "com.allwell.movieflix",
-  "adaptiveIcon": {
-    "foregroundImage": "./assets/images/logo.png",
-    "backgroundColor": "#ffffff"
-  },
-  "edgeToEdgeEnabled": true,
-  "predictiveBackGestureEnabled": false
-},
+      "package": "com.allwell.movieflix",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/logo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
     "web": {
       "output": "static",
       "bundler": "metro",
@@ -44,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "e7e3d537-3d0b-4909-9581-6497b2684c7f"
+      }
     }
   }
 }
