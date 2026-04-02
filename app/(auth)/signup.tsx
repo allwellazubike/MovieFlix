@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, TextInput, Platform, TouchableOpacity, ActivityIndicator, KeyboardAvoidingView, ScrollView } from "react-native";
 import { router } from "expo-router";
 import { signUp } from "@/services/appwrite";
 
@@ -34,7 +34,19 @@ const Signup = () => {
   };
 
   return (
-    <View className="flex-1 bg-primary px-6 justify-center">
+
+
+     <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      className="flex-1 bg-primary"
+    >
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+      >
+       
+
+<View className="flex-1 bg-primary px-6 justify-center">
       <Text className="text-white text-3xl font-bold mb-2">
         Create Account
       </Text>
@@ -95,6 +107,12 @@ const Signup = () => {
         </Text>
       </TouchableOpacity>
     </View>
+
+
+      </ScrollView>
+    </KeyboardAvoidingView>
+
+
   );
 };
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, TextInput, Platform, TouchableOpacity, ActivityIndicator, KeyboardAvoidingView, ScrollView } from "react-native";
 import { router } from "expo-router";
 import { signIn } from "@/services/appwrite";
 
@@ -29,7 +29,20 @@ const Login = () => {
   };
 
   return (
-    <View className="flex-1 bg-primary px-6 justify-center">
+
+
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      className="flex-1 bg-primary"
+    >
+
+        
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+      >
+         <View className="flex-1 bg-primary px-6 justify-center">
+        
       <Text className="text-white text-3xl font-bold mb-2">
         Welcome Back
       </Text>
@@ -40,6 +53,7 @@ const Login = () => {
       {error && (
         <Text className="text-red-500 mb-4">{error}</Text>
       )}
+
 
       <TextInput
         className="bg-dark-100 text-white px-4 py-3 rounded-lg mb-4"
@@ -81,6 +95,10 @@ const Login = () => {
         </Text>
       </TouchableOpacity>
     </View>
+
+      </ScrollView>
+    </KeyboardAvoidingView>
+
   );
 };
 
