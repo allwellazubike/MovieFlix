@@ -67,10 +67,11 @@ const Search = () => {
 
       <View className='my-5'>
         <SearchBar
-        ref={searchBarRef}  
+        // ref={searchBarRef}  
         placeholder='Search movies ...'
         value={searchQuery}
         onChangeText={(text: string) => setSearchQuery(text)}
+        autoFocus={true}
         />
       </View>
 

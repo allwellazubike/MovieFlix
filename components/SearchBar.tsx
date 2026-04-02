@@ -1,4 +1,4 @@
-import { StyleSheet, Image, Text, View, TextInput } from 'react-native';
+import { Image, Text, View, TextInput } from 'react-native';
 import React, { useRef, forwardRef } from 'react';
 import { icons } from '@/constants/icons';
 
@@ -7,9 +7,10 @@ interface Props {
     onPress?: () => void;
     value?: string; 
     onChangeText?: (text: string) => void;
+     autoFocus?: boolean;
 }
 
-const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
+const SearchBar = ({ placeholder, onPress, value, onChangeText, autoFocus }: Props ) => {
   return (
     <View style={{ 
       flexDirection: 'row', 
@@ -39,5 +40,3 @@ const SearchBar = ({ placeholder, onPress, value, onChangeText }: Props ) => {
 };
 
 export default SearchBar;
-
-const styles = StyleSheet.create({});
