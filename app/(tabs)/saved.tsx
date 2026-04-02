@@ -24,11 +24,7 @@ const Saved = () => {
   if (!user) {
     return (
       <View className="flex-1 bg-primary">
-        <Image
-          source={images.bg}
-          className="absolute w-full z-0"
-         
-        />
+        <Image source={images.bg} className="w-full absolute z-0" />
         <View className="flex-1 justify-center items-center px-8">
           <View className="bg-[#221E38] w-20 h-20 rounded-full items-center justify-center mb-6">
             <Image
@@ -66,12 +62,13 @@ const Saved = () => {
   // logged in — saved movies will go here
   return (
     <View className="flex-1 bg-primary px-5">
-      <Image
+      {/* <Image
+      style={{ position: 'absolute', width: '100%' }}
         source={images.bg}
         className="absolute w-full z-0"
         resizeMode="cover"
-      />
-      <View className="mt-16 mb-6">
+      /> */}
+      <View className="mt-20 mb-6">
         <Text className="text-white text-2xl font-bold">Saved Movies</Text>
         <Text className="text-light-200 text-sm mt-1">
           Your personal watchlist

@@ -76,14 +76,14 @@ const Profile = () => {
   // logged in
   return (
     <View className="flex-1 bg-primary px-5">
-      <Image
+      {/* <Image
         source={images.bg}
         className="absolute w-full z-0"
         resizeMode="cover"
-      />
+      /> */}
 
       {/* header */}
-      <View className="mt-16 mb-8">
+      <View className="mt-20 mb-8">
         <Text className="text-white text-2xl font-bold">Profile</Text>
       </View>
 
