@@ -13,6 +13,7 @@ import {
   View,
 } from "react-native";
 import { saveMovie, unsaveMovie, isMovieSaved } from "@/services/appwrite";
+import Toast from "react-native-toast-message";
 
 interface MovieInfoProps {
   label: string;
@@ -63,12 +64,29 @@ const handleSave = async () => {
     if (saved) {
       await unsaveMovie(movie.id);
       setSaved(false);
+      Toast.show({
+        type: 'error',
+        text1: 'Removed from Saved',
+        text2: `${movie.title} has been removed`,
+        visibilityTime: 2000,
+      });
     } else {
       await saveMovie(movie);
       setSaved(true);
+      Toast.show({
+        type: 'success',
+        text1: 'Movie Saved! 🎬',
+        text2: `${movie.title} added to your watchlist`,
+        visibilityTime: 2000,
+      });
     }
   } catch (error) {
-    console.error('Error saving movie:', error);
+    Toast.show({
+      type: 'error',
+      text1: 'Something went wrong',
+      text2: 'Please try again',
+      visibilityTime: 2000,
+    });
   } finally {
     setSaveLoading(false);
   }
@@ -158,19 +176,28 @@ const handleSave = async () => {
 
   {/* Save button */}
   <TouchableOpacity
-    onPress={handleSave}
-    className="bg-[#221E38] rounded-lg py-3.5 px-5 items-center justify-center border border-[#3a3560]"
-  >
-    {saveLoading ? (
-      <ActivityIndicator color="#ab8bff" size="small" />
-    ) : (
+  onPress={handleSave}
+  className={`rounded-lg py-3.5 px-5 items-center justify-center border flex-row gap-x-2 ${
+    saved 
+      ? 'bg-accent border-accent' 
+      : 'bg-[#221E38] border-[#3a3560]'
+  }`}
+>
+  {saveLoading ? (
+    <ActivityIndicator color="#ab8bff" size="small" />
+  ) : (
+    <>
       <Image
         source={icons.save}
-        className="size-6"
-        tintColor={saved ? "#ab8bff" : "#ffffff"}
+        className="size-5"
+        tintColor="#ffffff"
       />
-    )}
-  </TouchableOpacity>
+      <Text className="text-white font-semibold text-sm">
+        {saved ? 'Saved' : 'Save'}
+      </Text>
+    </>
+  )}
+</TouchableOpacity>
 </View>
     </View>
   );
