@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity, Image, FlatList, ActivityIndicator } from "react-native";
-import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useEffect, useState, useCallback } from "react";
 import { getCurrentUser, getSavedMovies } from "@/services/appwrite";
 import { icons } from "@/constants/icons";
 
@@ -9,7 +9,8 @@ const Saved = () => {
   const [movies, setMovies] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
-  useEffect(() => {
+useFocusEffect(
+  useCallback(() => {
     const loadData = async () => {
       const currentUser = await getCurrentUser();
       setUser(currentUser);
@@ -22,7 +23,8 @@ const Saved = () => {
       setLoading(false);
     };
     loadData();
-  }, []);
+  }, [])
+);
 
   if (loading) {
     return (
