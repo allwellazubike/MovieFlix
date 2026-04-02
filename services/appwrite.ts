@@ -106,7 +106,12 @@ export const getCurrentUser = async () => {
 
 
 // Save a movie
-export const saveMovie = async (movie: Movie) => {
+export const saveMovie = async (movie:{
+  id: number;
+  title: string;
+  poster_path: string | null;
+  vote_average: number;
+}) => {
   try {
     const currentUser = await account.get();
 
