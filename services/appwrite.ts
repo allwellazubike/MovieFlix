@@ -1,8 +1,7 @@
-import { Client, Databases, ID, Query } from 'react-native-appwrite';
+import { Client, Databases, ID, Query, Account } from 'react-native-appwrite';
 
 const DATABASE_ID = process.env.EXPO_PUBLIC_APPWRITE_DATABASE_ID!;
 const COLLECTION_ID = process.env.EXPO_PUBLIC_APPWRITE_COLLECTION_ID!;
-
 
 const client = new Client()
     .setEndpoint(process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT!)
@@ -58,3 +57,48 @@ export const getTrendingMovies = async (): Promise<TrendingMovie[] | undefined >
         return undefined;
     }
 }
+
+const account = new Account(client);
+
+
+
+// Sign up
+export const signUp = async (email: string, password: string, name: string) => {
+    try {
+        await account.create(ID.unique(), email, password, name);
+        // automatically log them in after signing up
+        await signIn(email, password);
+    } catch (error) {
+        console.error('Error signing up:', error);
+        throw error;
+    }
+}
+
+// Log in
+export const signIn = async (email: string, password: string) => {
+    try {
+        await account.createEmailPasswordSession(email, password);
+    } catch (error) {
+        console.error('Error signing in:', error);
+        throw error;
+    }
+}
+
+// Log out
+export const signOut = async () => {
+    try {
+        await account.deleteSession('current');
+    } catch (error) {
+        console.error('Error signing out:', error);
+        throw error;
+    }
+}
+
+// Get currently logged in user
+export const getCurrentUser = async () => {
+    try {
+        return await account.get();
+    } catch (error) {
+        return null; // returns null if no user is logged in
+    }
+} 
