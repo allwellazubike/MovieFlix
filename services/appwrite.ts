@@ -103,3 +103,91 @@ export const getCurrentUser = async () => {
         return null; // returns null if no user is logged in
     }
 } 
+
+
+// Save a movie
+export const saveMovie = async (movie: Movie) => {
+  try {
+    const currentUser = await account.get();
+
+    // check if already saved
+    const existing = await database.listDocuments(DATABASE_ID, SAVED_MOVIES_COLLECTION_ID, [
+      Query.equal('user_id', currentUser.$id),
+      Query.equal('movie_id', movie.id),
+    ]);
+
+    if (existing.documents.length > 0) return; // already saved, do nothing
+
+    await database.createDocument(
+      DATABASE_ID,
+      SAVED_MOVIES_COLLECTION_ID,
+      ID.unique(),
+      {
+        user_id: currentUser.$id,
+        movie_id: movie.id,
+        title: movie.title,
+        poster_path: movie.poster_path,
+        vote_average: movie.vote_average,
+      }
+    );
+  } catch (error) {
+    console.error('Error saving movie:', error);
+    throw error;
+  }
+};
+
+// Unsave a movie
+export const unsaveMovie = async (movieId: number) => {
+  try {
+    const currentUser = await account.get();
+
+    const existing = await database.listDocuments(DATABASE_ID, SAVED_MOVIES_COLLECTION_ID, [
+      Query.equal('user_id', currentUser.$id),
+      Query.equal('movie_id', movieId),
+    ]);
+
+    if (existing.documents.length === 0) return; // not saved, do nothing
+
+    await database.deleteDocument(
+      DATABASE_ID,
+      SAVED_MOVIES_COLLECTION_ID,
+      existing.documents[0].$id
+    );
+  } catch (error) {
+    console.error('Error unsaving movie:', error);
+    throw error;
+  }
+};
+
+// Check if a movie is saved
+export const isMovieSaved = async (movieId: number): Promise<boolean> => {
+  try {
+    const currentUser = await account.get();
+
+    const existing = await database.listDocuments(DATABASE_ID, SAVED_MOVIES_COLLECTION_ID, [
+      Query.equal('user_id', currentUser.$id),
+      Query.equal('movie_id', movieId),
+    ]);
+
+    return existing.documents.length > 0;
+  } catch (error) {
+    return false;
+  }
+};
+
+// Get all saved movies for current user
+export const getSavedMovies = async () => {
+  try {
+    const currentUser = await account.get();
+
+    const result = await database.listDocuments(DATABASE_ID, SAVED_MOVIES_COLLECTION_ID, [
+      Query.equal('user_id', currentUser.$id),
+      Query.orderDesc('$createdAt'),
+    ]);
+
+    return result.documents;
+  } catch (error) {
+    console.error('Error getting saved movies:', error);
+    return [];
+  }
+};
