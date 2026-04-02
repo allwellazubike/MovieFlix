@@ -39,14 +39,7 @@ const MovieDetails = () => {
   const [saved, setSaved] = useState<boolean>(false);
   const [saveLoading, setSaveLoading] = useState<boolean>(false);
 
-  if (loading || !movie)
-    return (
-      <View className="bg-primary flex-1 items-center justify-center">
-        <ActivityIndicator size="large" color="#ab8bff" />
-      </View>
-    );
-
-    useEffect(() => {
+      useEffect(() => {
   const checkSaved = async () => {
     if (movie) {
       const result = await isMovieSaved(movie.id);
@@ -55,6 +48,13 @@ const MovieDetails = () => {
   };
   checkSaved();
 }, [movie]);
+
+  if (loading || !movie)
+    return (
+      <View className="bg-primary flex-1 items-center justify-center">
+        <ActivityIndicator size="large" color="#ab8bff" />
+      </View>
+    );
 
 const handleSave = async () => {
   if (!movie) return;
@@ -142,7 +142,9 @@ const handleSave = async () => {
         </View>
       </ScrollView>
 
-      <TouchableOpacity
+<View className="absolute bottom-5 left-0 right-0 mx-5 flex-row gap-x-3 z-50">
+  {/* Go Back button */}
+  <TouchableOpacity
     onPress={router.back}
     className="flex-1 bg-accent rounded-lg py-3.5 flex-row items-center justify-center"
   >
@@ -169,6 +171,7 @@ const handleSave = async () => {
       />
     )}
   </TouchableOpacity>
+</View>
     </View>
   );
 };
