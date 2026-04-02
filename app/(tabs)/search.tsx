@@ -27,8 +27,7 @@ const Search = () => {
   useEffect(() => {
     const timer = setTimeout(async () => {
         await loadMovies(); 
-         // 👈 manually trigger
-    }, 500);
+    }, 1000);
 
     return () => clearTimeout(timer);
   }, [searchQuery]);
