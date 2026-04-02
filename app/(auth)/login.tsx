@@ -73,7 +73,7 @@ const Login = () => {
 
       <TouchableOpacity
         className="mt-4 items-center"
-        onPress={() => router.push("./(auth)/signup")}
+        onPress={() => router.push("/(auth)/signup")}
       >
         <Text className="text-gray-400">
           Don't have an account?{" "}
