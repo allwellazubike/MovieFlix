@@ -75,7 +75,7 @@ export const signUp = async (email: string, password: string, name: string) => {
     }
 }
 
-// Log in
+// log in
 export const signIn = async (email: string, password: string) => {
     try {
         await account.createEmailPasswordSession(email, password);
@@ -85,7 +85,7 @@ export const signIn = async (email: string, password: string) => {
     }
 }
 
-// Log out
+// log out
 export const signOut = async () => {
     try {
         await account.deleteSession('current');
@@ -95,7 +95,7 @@ export const signOut = async () => {
     }
 }
 
-// Get currently logged in user
+// get currently logged in user
 export const getCurrentUser = async () => {
     try {
         return await account.get();
